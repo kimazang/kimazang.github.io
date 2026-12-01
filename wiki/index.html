@@ -162,7 +162,6 @@
                     <hr class="my-2 border-gray-100">
                     <ul class="space-y-2 text-sm mt-3">
                         <li><a href="https://kukujokbo.pages.dev" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">쿠쿠족보</a></li>
-                        <li><a href="https://spjb.kr" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">심플족보</a></li>
                         <li><a href="https://doolisc.kr" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">두리삼촌 족보</a></li>
                         <li><a href="https://qtaku.kr)" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">qtaku 족보</a></li>
                         <li><a href="https://mingming-2.github.io/qplayquiz)" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">밍밍족보</a></li>
@@ -365,8 +364,6 @@
             <ul class="p-5 space-y-2 text-center text-gray-700 text-sm flex-1">
                 <li>개인샵</li>
                 <li>개인샵플러스</li>
-                <li>모임대화방</li>
-                <li>이야기방</li>
             </ul>
         </div>
 
@@ -643,8 +640,96 @@
             <h2 id="hotkeys-title" class="text-2xl font-bold section-title text-gray-800 flex items-center gap-2">
                 <i data-lucide="keyboard" class="text-blue-500 w-6 h-6"></i> 9. 단축키 및 명령어
             </h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3.5 sm:px-5">
+                <code class="rounded-lg bg-blue-700 px-3 py-1.5 font-sans text-base font-bold text-white">/명령어</code>
+                <p class="break-keep text-sm leading-relaxed text-blue-900">게임 채팅창에 입력하면 <strong>전체 명령어 목록</strong>이 표시된다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[3fr_2fr]">
+                <div class="min-w-0 bg-white border border-gray-200 rounded-xl p-4 shadow-sm sm:p-5">
+                    <h3 class="text-lg font-bold mb-1 border-b pb-2 text-indigo-700 flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-5 h-5"></i> 채팅 명령어
+                    </h3>
+                    <dl class="divide-y divide-gray-100 text-sm leading-relaxed text-gray-700">
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/모두에게</code></dt>
+                            <dd class="min-w-0 break-keep">채팅 설정을 전체 채팅(-모두에게-)으로 변경</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/길드에게</code></dt>
+                            <dd class="min-w-0 break-keep">채팅 설정을 길드 채팅으로 변경</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/귓말 (닉네임)</code></dt>
+                            <dd class="min-w-0 break-keep">채팅 설정을 귓속말로 변경</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/옵션</code></dt>
+                            <dd class="min-w-0 break-keep">옵션 UI 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/신고</code></dt>
+                            <dd class="min-w-0 break-keep">신고 UI 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/확성기</code></dt>
+                            <dd class="min-w-0 break-keep">확성기 UI 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/쪽지</code></dt>
+                            <dd class="min-w-0 break-keep">쪽지창 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/길드 (길드명)</code></dt>
+                            <dd class="min-w-0 break-keep">해당 길드 정보창 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/친구</code></dt>
+                            <dd class="min-w-0 break-keep">친구창 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/정보 (닉네임)</code></dt>
+                            <dd class="min-w-0 break-keep">정보창 열기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/무시 (닉네임)</code></dt>
+                            <dd class="min-w-0 break-keep">블랙리스트 추가</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/무시해제 (닉네임)</code></dt>
+                            <dd class="min-w-0 break-keep">블랙리스트 해제</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/돈주기 (닉네임) (금액)</code></dt>
+                            <dd class="min-w-0 break-keep">사이버머니 주기 <a href="#personal-shop" class="inline-block font-medium text-blue-700 underline underline-offset-2">(수수료 15%)</a></dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/방제변경</code>, <code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/방비번변경</code></dt>
+                            <dd class="min-w-0 break-keep">생성방 제목·비밀번호 변경</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/ar</code></dt>
+                            <dd class="min-w-0 break-keep">자동 레디 켜기/끄기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/들어가</code></dt>
+                            <dd class="min-w-0 break-keep">매직이펙트 끄기</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/커플이다</code></dt>
+                            <dd class="min-w-0 break-keep">커플 이펙트 실행</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/커플해지</code></dt>
+                            <dd class="min-w-0 break-keep">커플 해지하기</dd>
+                        </div>
+                    </dl>
+                    <p class="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-sm leading-relaxed text-gray-700">
+                        <kbd class="mr-1 rounded border border-indigo-200 bg-white px-1.5 py-0.5 font-bold text-indigo-700">1~4</kbd>
+                        서바이벌 객관식에서 1~4번 정답판 들기 <span class="text-xs text-indigo-700">(11, 2222처럼 같은 숫자를 반복해도 가능)</span>
+                    </p>
+                </div>
                 <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
                     <h3 class="text-lg font-bold mb-4 border-b pb-2 text-indigo-700 flex items-center gap-2">
                         <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i> 단축키
@@ -662,28 +747,6 @@
                         <li><kbd class="bg-gray-100 border border-gray-300 rounded px-1.5 py-0.5 font-mono font-bold text-gray-800">Ctrl</kbd> + <kbd class="bg-gray-100 border border-gray-300 rounded px-1.5 py-0.5 font-mono font-bold text-gray-800">G</kbd> : 길드창</li>
                         <li><kbd class="bg-gray-100 border border-gray-300 rounded px-1.5 py-0.5 font-mono font-bold text-gray-800">Ctrl</kbd> + <kbd class="bg-gray-100 border border-gray-300 rounded px-1.5 py-0.5 font-mono font-bold text-gray-800">M</kbd> : 쪽지창</li>
                         <li><kbd class="bg-gray-100 border border-gray-300 rounded px-1.5 py-0.5 font-mono font-bold text-gray-800">/</kbd> : 채팅 입력 커서 활성화</li>
-                    </ul>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-                    <h3 class="text-lg font-bold mb-4 border-b pb-2 text-indigo-700 flex items-center gap-2">
-                        <i data-lucide="terminal" class="w-5 h-5"></i> 명령어 (채팅창 입력)
-                    </h3>
-                    <ul class="space-y-3 text-sm text-gray-700">
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/모두에게</span> : 채팅 설정을 전체 채팅(-모두에게-)으로 변경</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/길드에게</span> : 채팅 설정을 길드 채팅으로 변경</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/귓말 (닉네임)</span> : 채팅 설정을 귓속말로 변경</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/확성기</span> : 확성기 UI 열기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/쪽지</span> : 쪽지창 열기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/길드 (길드명)</span> : 해당 길드 정보창 열기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/친구</span> : 친구창 열기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/정보 (닉네임)</span> : 정보창 열기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/무시 (닉네임)</span> : 블랙리스트 추가</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/무시해제 (닉네임)</span> : 블랙리스트 해제</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/돈주기 (닉네임) (금액)</span> : 사이버머니 주기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/방제변경</span>, <span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/방비번변경</span> : 생성방 제목/비밀번호 변경</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/들어가</span> : 매직이펙트 끄기</li>
-                        <li><span class="text-blue-600 font-bold bg-blue-50 px-1 rounded">/커플이다</span> : 커플 이펙트 실행</li>
-                        <li class="bg-indigo-50 p-2 rounded border border-indigo-100 mt-2"><span class="text-indigo-600 font-bold bg-white px-1.5 py-0.5 rounded border border-indigo-200 shadow-sm inline-block mb-1 sm:mb-0">1~4</span> : 서바이벌 객관식 문제에서 1~4번 정답판 들기 <span class="text-xs text-indigo-500 font-bold ml-1 inline-block">(11, 2222 등 중복 숫자도 가능)</span></li>
                     </ul>
                 </div>
             </div>
@@ -704,8 +767,13 @@
                         </div>
                         <hr class="border-gray-100">
                         <div>
-                            <strong class="text-lg text-gray-900 block mb-1">2. 요술 상자템</strong>
-                            <p class="text-sm text-gray-700 mb-1">일반 상점 중 유일하게 <strong>기간 한정 판매</strong>되는 항목이며, [테마] 카테고리에 위치한다. 요술 아이템이라고도 불리며, 캐시로 구매 가능하다.</p>
+                            <strong id="magic-box" class="mb-1 block scroll-mt-4 text-lg text-gray-900">2. 요술 상자템</strong>
+                            <p class="text-sm leading-relaxed text-gray-700">기존에 기간별로 판매하던 요술 아이템 전종을 일반 상점 <strong>[테마]</strong>에서 <strong>상시 판매</strong>한다.</p>
+                            <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-blue-50 px-3 py-2.5 text-sm text-blue-900">
+                                <span>아이템 1개 가격</span>
+                                <strong class="break-keep">사이버머니 1,000,000 + 캐시 5,900원</strong>
+                            </p>
+                            <p class="mt-2 text-xs leading-relaxed text-gray-600">2026년 12월 1일 기준, 판매 방식 변경이나 종료에 대한 공식 공지는 없다.</p>
                         </div>
                         <hr class="border-gray-100">
                         <div>
@@ -729,14 +797,69 @@
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-3 text-indigo-700 border-l-4 border-indigo-500 pl-3">거래(교환) 제한 시스템</h3>
-                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
-                        <p class="font-bold text-red-700 mb-2"><i data-lucide="alert-triangle" class="inline w-5 h-5 mr-1 mb-1"></i> 모든 상점 아이템은 유저 간 거래(교환)가 단 1회만 가능하다.</p>
-                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1.5 ml-1">
-                            <li>선물하기, 개인샵, 교환방을 통해 유저 간 아이템이 이동되면 거래(교환) 가능 횟수가 0이 되어 거래(교환) 불가하다.</li>
-                            <li>출석체크 보상 등 일부 아이템은 획득 시점부터 거래(교환) 불가 상태로 지급된다.</li>
-                        </ul>
+                <div id="item-trading" class="scroll-mt-4">
+                    <h3 class="mb-3 border-l-4 border-indigo-500 pl-3 text-xl font-bold text-indigo-700">아이템 거래(교환)</h3>
+                    <div class="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+                        <p class="break-keep rounded-lg bg-blue-50 px-3 py-2.5 text-sm leading-relaxed text-blue-900"><strong>2026년 11월 22일</strong>부터 아이템의 <strong>거래 횟수 제한이 영구 해제</strong>됐다.</p>
+                        <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div class="rounded-lg border border-emerald-100 bg-emerald-50 p-3.5">
+                                <dt class="mb-1.5 font-bold text-emerald-800">거래 가능</dt>
+                                <dd class="break-keep text-sm leading-relaxed text-gray-700">
+                                    <ul class="ml-4 list-disc space-y-1">
+                                        <li>기존 거래 횟수가 <strong>1회 남아 있던 아이템</strong>은 모두 거래 가능 상태로 전환됐다.</li>
+                                        <li><strong>선물·교환·개인샵 판매 후에도</strong> 횟수 제한 없이 계속 거래할 수 있다.</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div class="rounded-lg border border-gray-200 bg-gray-50 p-3.5">
+                                <dt class="mb-1.5 font-bold text-gray-800">거래 불가</dt>
+                                <dd class="break-keep text-sm leading-relaxed text-gray-700">
+                                    <ul class="ml-4 list-disc space-y-1">
+                                        <li>거래 횟수를 모두 썼거나 처음부터 거래 불가로 받은 아이템은 <strong>거래 불가 상태가 유지</strong>된다.</li>
+                                        <li><strong>교환옷감</strong>을 사용하면 영구적으로 거래할 수 있다.</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+                        <div class="border-t border-gray-100 pt-3">
+                            <h4 class="mb-1.5 font-bold text-gray-900">교환옷감</h4>
+                            <ul class="ml-4 list-disc space-y-1 break-keep text-sm leading-relaxed text-gray-700">
+                                <li>거래 불가 상태인 아이템에 사용한다. <strong>이벤트·출석체크 보상 아이템</strong>에도 사용할 수 있다.</li>
+                                <li>본인 캐시로 직접 구매해야 하며, 교환옷감 자체는 <strong>거래·선물·교환할 수 없다.</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="personal-shop" class="scroll-mt-4">
+                    <h3 id="personal-shop-title" class="mb-3 border-l-4 border-indigo-500 pl-3 text-xl font-bold text-indigo-700">개인샵 판매·돈주기 수수료</h3>
+                    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                        <table aria-labelledby="personal-shop-title" class="w-full text-sm leading-relaxed text-gray-700">
+                            <thead class="bg-gray-50 text-gray-800">
+                                <tr>
+                                    <th scope="col" class="px-3 py-2.5 text-left sm:px-4">이용 방식</th>
+                                    <th scope="col" class="px-3 py-2.5 text-left sm:px-4">이용 조건</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-right sm:px-4">수수료</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 border-t border-gray-200">
+                                <tr>
+                                    <th scope="row" class="break-keep px-3 py-3 text-left font-bold sm:px-4">일반 개인샵</th>
+                                    <td class="break-keep px-3 py-3 sm:px-4">별도 아이템 없이 무료 개설</td>
+                                    <td class="px-3 py-3 text-right font-bold tabular-nums text-indigo-700 sm:px-4">15%</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="break-keep px-3 py-3 text-left font-bold sm:px-4">개인샵플러스</th>
+                                    <td class="break-keep px-3 py-3 sm:px-4">캐시 아이템 구매 후 개설</td>
+                                    <td class="px-3 py-3 text-right font-bold tabular-nums text-indigo-700 sm:px-4">10%</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="break-keep px-3 py-3 text-left font-bold sm:px-4">돈주기</th>
+                                    <td class="break-keep px-3 py-3 sm:px-4">유저 간 사이버머니 전송</td>
+                                    <td class="px-3 py-3 text-right font-bold tabular-nums text-indigo-700 sm:px-4">15%</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -758,6 +881,7 @@
                         <li>가방 외에 <strong>아이템 창고</strong>가 존재하며, 기본 9칸이 제공된다.</li>
                         <li>분장실 및 창고에서 [설정] 버튼을 통해 <strong>거래(교환) 불가 아이템을 시각적으로 구분</strong>할 수 있다.</li>
                         <li>휴지통에 넣은 아이템은 직접 [삭제] 버튼을 누르기 전까지 삭제되지 않는다.</li>
+                        <li><a href="#item-dye" class="font-medium text-blue-700 underline underline-offset-2">염색 가능 아이템</a></li>
                     </ul>
                 </div>
 
@@ -768,6 +892,7 @@
                     </h3>
                     <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 pl-1">
                         <li>같은 네트워크 환경에서는 <strong>동일 방에 최대 2개 계정</strong>만 입장 가능하다.</li>
+                        <li>서바이벌 게임은 <strong>한 명만 입장해도 자동으로 시작</strong>된다.</li>
                         <li>방이 자동으로 생성되는 서바이벌류 게임은 <strong>항상 동일한 초 단위에 생성</strong>된다. (예: 1시 34분 30초, 1시 38분 30초)</li>
                         <li>서바이벌 게임에서 나가기 버튼으로 <strong>3회 이상 퇴장할 경우 재입장 쿨타임</strong>이 발생한다.</li>
                         <li>서바이벌 객관식 문제에서 채팅으로 숫자를 입력하면 정답판이 들린다.
@@ -777,6 +902,7 @@
                             </ul>
                         </li>
                         <li>상점 및 분장실에서도 게임 초대 수락과 사이버머니 수령이 가능하다.</li>
+                        <li><a href="#personal-shop" class="font-medium text-blue-700 underline underline-offset-2">개인샵·돈주기 수수료</a></li>
                     </ul>
                 </div>
 
@@ -794,6 +920,25 @@
                         <li><strong>정보꾸미기</strong>: 사용 시 즉시 소모되며 효과는 영구 유지된다. <span class="text-gray-500">(초기 상태 복구 시 ‘기본패턴’ 구매 필요)</span></li>
                         <li><strong>개인샵(이용권)</strong>: 성별이 다를 경우 사용 불가능하다.</li>
                     </ul>
+                    <div id="item-dye" class="mt-4 scroll-mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+                        <h4 class="mb-1.5 flex items-center gap-2 font-bold text-indigo-800">
+                            <i data-lucide="palette" class="h-4 w-4 shrink-0"></i> 아이템염색약
+                        </h4>
+                        <p class="break-keep text-sm leading-relaxed text-gray-700">지정된 아이템에만 사용할 수 있는 캐시 아이템이다. 아이템별로 <strong>미리 정해진 색상 목록</strong>에서 색을 골라 적용한다.</p>
+                        <table class="mt-3 w-full text-left text-sm leading-relaxed text-gray-700">
+                            <caption class="pb-1 text-left font-bold text-gray-800">현재 염색 가능 아이템</caption>
+                            <tbody class="divide-y divide-indigo-100">
+                                <tr>
+                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">남자</th>
+                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 탈색웨이브, 회색후드티</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">여자</th>
+                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 오대오웨이브, 빨강후드티</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-4">
                         <p class="font-bold mb-1 text-gray-800 text-sm">성별 무관 아이템 (남녀 공용)</p>
                         <p class="text-xs text-gray-600 leading-relaxed mb-2">
@@ -850,7 +995,6 @@
                             <li>공식 커뮤니티는 <strong>공식 디스코드 채널이 유일</strong>하다. 공지사항, 패치노트 등 모든 공식 정보는 디스코드에만 게시되므로 참여하는 편이 좋다. 유저 간 거래도 활성화되어 있다.</li>
                             <li>캐시 아이템은 2026.09.01 기준 통상 <strong>1:7 비율</strong>로 거래한다. (예: 3,000 캐시 아이템 → 21,000 사이버머니) 큐뽑기로 인해 고액 캐시 보유 유저가 많아, 발품을 팔면 더 저렴하게 구매할 수 있다.</li>
                             <li>방 입장이 경쟁 상황일 경우, 방 생성 위치를 누르는 것보다 <strong>[바로시작] 버튼을 누르는 쪽이 더 빠르다</strong>.</li>
-                            <li>서바이벌류 게임 자동 시작을 위해 부계정을 같은 방에 입장시키고, 게임 시작 후 퇴장하는 행위는 <strong>매크로나 치팅 행위로 간주하지 않는다</strong>. (주로 서바이벌 올라타자 솔로 플레이 시 사용된다.)</li>
                         </ul>
                     </div>
 
@@ -1445,6 +1589,31 @@
                         <p class="text-xs text-gray-500 mt-1 leading-relaxed">빼빼로 가면, 빼빼로 엠블럼 지급</p>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.22">
+            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+            <time datetime="2026-11-22" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.22</time>
+            <div class="flex-1 space-y-3">
+                <div data-history-event="true">
+                    <a href="#item-trading" class="text-blue-700 underline-offset-2 hover:underline">아이템 거래 횟수 제한 해제</a>
+                </div>
+                <div data-history-event="true">
+                    <a href="#personal-shop" class="text-blue-700 underline-offset-2 hover:underline">개인샵 시스템 개편</a>
+                </div>
+                <div data-history-event="true">
+                    <a href="#magic-box" class="text-blue-700 underline-offset-2 hover:underline">요술 아이템 개편</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.30">
+            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+            <time datetime="2026-11-30" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.30</time>
+            <div class="flex-1 space-y-3">
+                <div data-history-event="true">분장실 시스템 개편</div>
+                <div data-history-event="true">컬러링 프리즘 출시</div>
             </div>
         </div>
 
