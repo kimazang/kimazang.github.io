@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="motion-safe:scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        html { scroll-padding-top: 1rem; }
         body { 
             font-family: 'Noto Sans KR', sans-serif; 
         }
@@ -33,19 +34,44 @@
         
         .section-title { position: relative; padding-bottom: 0.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
         .section-title::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 50px; height: 2px; background-color: #3b82f6; }
+
+        #server-history:has(> details:not([open])) .history-preview::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 0 -2px;
+            height: 2rem;
+            background: linear-gradient(to bottom, #ffffff00, #fff);
+            pointer-events: none;
+        }
+
+        #server-history > details[open] > summary {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            width: auto;
+            min-width: 0;
+            min-height: 2.75rem;
+            margin: 0;
+            padding-inline: 0.75rem;
+            border-radius: 0.5rem;
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        #server-history > details[open] > summary:hover { background: #dbeafe; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
 
     <div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden transition-opacity"></div>
 
-    <button id="open-sidebar" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg z-30 md:hidden hover:bg-blue-700 transition-all active:scale-95" aria-label="목차 열기">
+    <button id="open-sidebar" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg z-30 md:hidden hover:bg-blue-700 transition-all active:scale-95" aria-label="목차 열기" aria-controls="sidebar" aria-expanded="false">
         <i data-lucide="list" class="w-6 h-6"></i>
     </button>
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 bg-white w-64 border-r border-gray-200 z-50 flex flex-col h-screen transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-2xl md:shadow-none">
+    <aside id="sidebar" class="invisible fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-gray-200 bg-white shadow-2xl motion-safe:transition-[transform,visibility] motion-safe:duration-300 md:visible md:translate-x-0 md:shadow-none">
         
-        <button id="close-sidebar" class="absolute top-5 right-4 text-gray-400 hover:text-gray-700 md:hidden" aria-label="목차 닫기">
+        <button id="close-sidebar" class="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 hover:bg-blue-100 hover:text-gray-700 md:hidden" aria-label="목차 닫기">
             <i data-lucide="x" class="w-6 h-6"></i>
         </button>
 
@@ -53,7 +79,7 @@
             <h1 class="text-xl font-black text-blue-700 tracking-tight">QPlay Archive</h1>
             <p class="text-xs text-gray-500 mt-1">아장위키</p>
         </div>
-        <nav class="flex-1 overflow-y-auto sidebar-scroll p-4 text-sm font-medium">
+        <nav aria-label="위키 목차" class="flex-1 overflow-y-auto sidebar-scroll p-4 text-sm font-medium">
             <ul class="space-y-1">
                 <li><a href="#intro" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">1. 개요</a></li>
                 <li><a href="#links" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">2. 관련 링크</a></li>
@@ -67,7 +93,7 @@
                 <li><a href="#shop" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">10. 아이템 상점 및 거래</a></li>
                 <li><a href="#misc" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">11. 기타 게임 정보</a></li>
                 <li><a href="#tips" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">12. 유저 이용 Tip</a></li>
-                <li><a href="#trivia" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">13. 여담</a></li>
+                <li><a href="#trivia" class="block p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">13. 여담 및 연혁</a></li>
                 <li class="pt-2 mt-2 border-t border-gray-100">
                     <span class="block p-2 text-gray-400 text-xs">부록</span>
                     <a href="#app1" class="block py-1 px-2 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors">부록 1. 감정표현</a>
@@ -163,8 +189,8 @@
                     <ul class="space-y-2 text-sm mt-3">
                         <li><a href="https://kukujokbo.pages.dev" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">쿠쿠족보</a></li>
                         <li><a href="https://doolisc.kr" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">두리삼촌 족보</a></li>
-                        <li><a href="https://qtaku.kr)" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">qtaku 족보</a></li>
-                        <li><a href="https://mingming-2.github.io/qplayquiz)" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">밍밍족보</a></li>
+                        <li><a href="https://qtaku.kr" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">qtaku 족보</a></li>
+                        <li><a href="https://mingming-2.github.io/qplayquiz/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">밍밍족보</a></li>
                     </ul>
                 </div>
             </div> 
@@ -702,7 +728,7 @@
                         </div>
                         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
                             <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/돈주기 (닉네임) (금액)</code></dt>
-                            <dd class="min-w-0 break-keep">사이버머니 주기 <a href="#personal-shop" class="inline-block font-medium text-blue-700 underline underline-offset-2">(수수료 15%)</a></dd>
+                            <dd class="min-w-0 break-keep">사이버머니 주기 <strong class="whitespace-nowrap text-gray-800">(수수료 15%)</strong></dd>
                         </div>
                         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
                             <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/방제변경</code>, <code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/방비번변경</code></dt>
@@ -763,7 +789,7 @@
                     <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-4">
                         <div>
                             <strong class="text-lg text-gray-900 block mb-1">1. 일반 상점</strong>
-                            <p class="text-sm text-gray-700 mb-1">상시 판매 상점으로, 사이버머니 아이템과 캐시 아이템으로 구성된다. 중복 등의 오류를 제외하면 판매 목록에서 제거되지 않고 <strong>영구 판매</strong>된다.</p>
+                            <p class="text-sm text-gray-700 mb-1">사이버머니 아이템과 캐시 아이템을 상시 판매한다. 일반 판매 품목은 중복 등록 등 오류를 정정하는 경우를 제외하고 <strong>판매 목록에 계속 남는다.</strong></p>
                         </div>
                         <hr class="border-gray-100">
                         <div>
@@ -876,49 +902,11 @@
                     <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
                         <i data-lucide="shirt" class="w-5 h-5"></i> 분장실 정보
                     </h3>
-                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 pl-1">
+                    <ul class="list-disc list-inside space-y-2 break-keep text-sm leading-relaxed text-gray-700 pl-1">
                         <li>성전환 시 슬라임 아이템을 포함한 <strong>모든 착용 아이템을 해제</strong>해야 한다.</li>
                         <li>가방 외에 <strong>아이템 창고</strong>가 존재하며, 기본 9칸이 제공된다.</li>
                         <li>분장실 및 창고에서 [설정] 버튼을 통해 <strong>거래(교환) 불가 아이템을 시각적으로 구분</strong>할 수 있다.</li>
                         <li>휴지통에 넣은 아이템은 직접 [삭제] 버튼을 누르기 전까지 삭제되지 않는다.</li>
-                        <li><a href="#item-dye" class="font-medium text-blue-700 underline underline-offset-2">염색 가능 아이템</a></li>
-                    </ul>
-                </div>
-
-                <!-- 게임 관련 정보 -->
-                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full">
-                    <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
-                        <i data-lucide="gamepad" class="w-5 h-5"></i> 게임 관련 정보
-                    </h3>
-                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 pl-1">
-                        <li>같은 네트워크 환경에서는 <strong>동일 방에 최대 2개 계정</strong>만 입장 가능하다.</li>
-                        <li>서바이벌 게임은 <strong>한 명만 입장해도 자동으로 시작</strong>된다.</li>
-                        <li>방이 자동으로 생성되는 서바이벌류 게임은 <strong>항상 동일한 초 단위에 생성</strong>된다. (예: 1시 34분 30초, 1시 38분 30초)</li>
-                        <li>서바이벌 게임에서 나가기 버튼으로 <strong>3회 이상 퇴장할 경우 재입장 쿨타임</strong>이 발생한다.</li>
-                        <li>서바이벌 객관식 문제에서 채팅으로 숫자를 입력하면 정답판이 들린다.
-                            <ul class="list-[circle] list-inside mt-1 ml-4 text-gray-500 space-y-1">
-                                <li>같은 숫자를 여러 번 입력해도 들림 (예: 11, 22222)</li>
-                                <li>귓속말로 숫자를 입력해도 들림</li>
-                            </ul>
-                        </li>
-                        <li>상점 및 분장실에서도 게임 초대 수락과 사이버머니 수령이 가능하다.</li>
-                        <li><a href="#personal-shop" class="font-medium text-blue-700 underline underline-offset-2">개인샵·돈주기 수수료</a></li>
-                    </ul>
-                </div>
-
-                <!-- 아이템 정보 -->
-                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full">
-                    <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
-                        <i data-lucide="package" class="w-5 h-5"></i> 아이템 정보
-                    </h3>
-                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 pl-1">
-                        <li>레벨업 보석북(사파이어북, 에메랄드북 등)은 선물이 불가능하며, 구매 후 가방에 소지하면 레벨업 시 자동 적용된다.</li>
-                        <li><strong>정답률쉴드</strong>: 가방에서 클릭해 활성화해야 한다. 기한이 남아 있어도 추가 구매 시 누적 연장되며, 유효기간은 로비 좌측 상단 UI에 표시된다.</li>
-                        <li><strong>부활카드</strong>: 서바이벌 꼬로록·서바이벌 꽁꽁에서만 사용 가능하며, 매크로 문제에서는 사용할 수 없다. 최초 부활 시 1장, 두 번째 부활 시 2장이 소모된다.</li>
-                        <li><strong>매직이펙트</strong>: 유지형과 발동형으로 구분된다. 선물하기가 불가능하며, 보유 캐시로만 직접 구매 가능하다.</li>
-                        <li><strong>큐피몬</strong>: 상점에 재판매가 불가능하다. (개인샵 거래는 가능)</li>
-                        <li><strong>정보꾸미기</strong>: 사용 시 즉시 소모되며 효과는 영구 유지된다. <span class="text-gray-500">(초기 상태 복구 시 ‘기본패턴’ 구매 필요)</span></li>
-                        <li><strong>개인샵(이용권)</strong>: 성별이 다를 경우 사용 불가능하다.</li>
                     </ul>
                     <div id="item-dye" class="mt-4 scroll-mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
                         <h4 class="mb-1.5 flex items-center gap-2 font-bold text-indigo-800">
@@ -926,7 +914,7 @@
                         </h4>
                         <p class="break-keep text-sm leading-relaxed text-gray-700">지정된 아이템에만 사용할 수 있는 캐시 아이템이다. 아이템별로 <strong>미리 정해진 색상 목록</strong>에서 색을 골라 적용한다.</p>
                         <table class="mt-3 w-full text-left text-sm leading-relaxed text-gray-700">
-                            <caption class="pb-1 text-left font-bold text-gray-800">현재 염색 가능 아이템</caption>
+                            <caption class="pb-1 text-left font-bold text-gray-800">염색약 사용 가능 아이템</caption>
                             <tbody class="divide-y divide-indigo-100">
                                 <tr>
                                     <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">남자</th>
@@ -939,6 +927,42 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <!-- 게임 관련 정보 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
+                        <i data-lucide="gamepad" class="w-5 h-5"></i> 게임 관련 정보
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 break-keep text-sm leading-relaxed text-gray-700 pl-1">
+                        <li>같은 네트워크 환경에서는 <strong>동일 방에 최대 2개 계정</strong>만 입장 가능하다.</li>
+                        <li>서바이벌 게임은 <strong>한 명만 입장해도 자동으로 시작</strong>된다.</li>
+                        <li>방이 자동으로 생성되는 서바이벌류 게임은 <strong>항상 동일한 초 단위에 생성</strong>된다. (예: 1시 34분 30초, 1시 38분 30초)</li>
+                        <li>서바이벌 게임에서 나가기 버튼으로 <strong>3회 이상 퇴장할 경우 재입장 쿨타임</strong>이 발생한다.</li>
+                        <li>서바이벌 객관식 문제에서 채팅으로 숫자를 입력하면 정답판이 들린다.
+                            <ul class="list-[circle] list-inside mt-1 ml-4 text-gray-500 space-y-1">
+                                <li>같은 숫자를 여러 번 입력해도 들림 (예: 11, 22222)</li>
+                                <li>귓속말로 숫자를 입력해도 들림</li>
+                            </ul>
+                        </li>
+                        <li>상점 및 분장실에서도 게임 초대 수락과 사이버머니 수령이 가능하다.</li>
+                    </ul>
+                </div>
+
+                <!-- 아이템 정보 -->
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full">
+                    <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
+                        <i data-lucide="package" class="w-5 h-5"></i> 아이템 정보
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 break-keep text-sm leading-relaxed text-gray-700 pl-1">
+                        <li>레벨업 보석북(사파이어북, 에메랄드북 등)은 선물이 불가능하며, 구매 후 가방에 소지하면 레벨업 시 자동 적용된다.</li>
+                        <li><strong>정답률쉴드</strong>: 가방에서 클릭해 활성화해야 한다. 기한이 남아 있어도 추가 구매 시 누적 연장되며, 유효기간은 로비 좌측 상단 UI에 표시된다.</li>
+                        <li><strong>부활카드</strong>: 서바이벌 꼬로록·서바이벌 꽁꽁에서만 사용 가능하며, 매크로 문제에서는 사용할 수 없다. 최초 부활 시 1장, 두 번째 부활 시 2장이 소모된다.</li>
+                        <li><strong>매직이펙트</strong>: 유지형과 발동형으로 구분된다. 선물하기가 불가능하며, 보유 캐시로만 직접 구매 가능하다.</li>
+                        <li><strong>큐피몬</strong>: 상점에 재판매가 불가능하다. (개인샵 거래는 가능)</li>
+                        <li><strong>정보꾸미기</strong>: 사용 시 즉시 소모되며 효과는 영구 유지된다. <span class="text-gray-500">(초기 상태 복구 시 ‘기본패턴’ 구매 필요)</span></li>
+                        <li><strong>개인샵(이용권)</strong>: 성별이 다를 경우 사용 불가능하다.</li>
+                    </ul>
                     <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-4">
                         <p class="font-bold mb-1 text-gray-800 text-sm">성별 무관 아이템 (남녀 공용)</p>
                         <p class="text-xs text-gray-600 leading-relaxed mb-2">
@@ -959,7 +983,7 @@
 
         <!-- 2. 커플 해지 -->
         <li>
-            커플 해지<strong>는 상대방이 미접속 중이어도 가능</strong>하다.
+            <strong>커플 해지</strong>는 상대방이 접속 중이 아니어도 가능하다.
             <ul class="list-[circle] list-inside mt-2 ml-4 text-gray-600 space-y-1">
                 <li>미접속 해지 시 본인의 정보는 즉시 삭제되며, 상대방의 정보는 삭제되지 않는다.</li>
                 <li>추후 동일한 공간에서 조우하는 시점에 정보가 동기화되어 최종 삭제된다.</li>
@@ -993,7 +1017,7 @@
                         <h3 class="font-bold text-lg mb-3 text-gray-800 border-b border-gray-100 pb-2">게임 이용 Tip</h3>
                         <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 pl-1">
                             <li>공식 커뮤니티는 <strong>공식 디스코드 채널이 유일</strong>하다. 공지사항, 패치노트 등 모든 공식 정보는 디스코드에만 게시되므로 참여하는 편이 좋다. 유저 간 거래도 활성화되어 있다.</li>
-                            <li>캐시 아이템은 2026.09.01 기준 통상 <strong>1:7 비율</strong>로 거래한다. (예: 3,000 캐시 아이템 → 21,000 사이버머니) 큐뽑기로 인해 고액 캐시 보유 유저가 많아, 발품을 팔면 더 저렴하게 구매할 수 있다.</li>
+                            <li>거래 가능한 캐시 아이템은 유저 간 주문 거래로 사이버머니를 내고 구매할 수 있다. 캐시 교환 비율은 시세에 따라 달라진다.</li>
                             <li>방 입장이 경쟁 상황일 경우, 방 생성 위치를 누르는 것보다 <strong>[바로시작] 버튼을 누르는 쪽이 더 빠르다</strong>.</li>
                         </ul>
                     </div>
@@ -1071,558 +1095,588 @@
 
         <section id="trivia" class="mb-12" aria-labelledby="trivia-title">
             <h2 id="trivia-title" class="text-2xl font-bold section-title text-gray-800 flex items-center gap-2">
-                <i data-lucide="message-circle" class="text-blue-500 w-6 h-6"></i> 13. 여담
+                <i data-lucide="message-circle" class="text-blue-500 w-6 h-6"></i> 13. 여담 및 연혁
             </h2>
             
-            <div class="space-y-10">
+            <div class="space-y-6 sm:space-y-10">
+                <section id="server-history" class="relative rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="server-history-title">
+                    <h3 id="server-history-title" class="flex min-h-14 items-center gap-2 break-keep border-b border-gray-100 px-4 py-4 pr-24 text-base font-bold text-gray-800 min-[360px]:text-lg sm:px-6 sm:pr-28 sm:text-xl">
+                        <i data-lucide="history" class="h-5 w-5 shrink-0 text-blue-500"></i>
+                        서버 주요 히스토리
+                    </h3>
+                    <div class="px-4 pt-4 sm:px-6">
+                        <div class="history-preview relative ml-2 border-l-2 border-gray-200 pb-6 pt-2 text-sm text-gray-700 sm:ml-4">
+                            <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2024.11.22">
+                                <span class="absolute w-4 h-4 bg-blue-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
+                                <time datetime="2024-11-22" class="font-black text-blue-600 w-24 flex-shrink-0">2024.11.22</time>
+                                <div class="flex-1 space-y-3">
+                                    <div data-history-event="true">
+                                        <span class="font-black text-blue-600 text-base">서버 오픈</span>
+                                    </div>
+                                    <div data-history-event="true">
+                                        <div class="flex-1 sm:pt-0.5">
+                                            <span class="font-bold text-indigo-600">오픈 이벤트</span>
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 11.29</span>
+                                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">아카이브 풍선, 동갑내기 엠블럼, 퀴즈퀴즈 엠블럼 지급</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="group">
+                        <summary class="mx-4 mb-4 flex min-h-12 cursor-pointer list-none items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:mx-auto sm:w-fit sm:min-w-60 [&::-webkit-details-marker]:hidden">
+                            <span class="group-open:hidden">연혁 전체 펼치기</span>
+                            <span class="hidden group-open:inline">접기</span>
+                            <i data-lucide="chevron-down" class="h-4 w-4 group-open:rotate-180" aria-hidden="true"></i>
+                        </summary>
+                        <div class="px-4 pb-5 sm:px-6">
+                            <div class="relative ml-2 space-y-6 border-l-2 border-gray-200 pb-2 text-sm text-gray-700 sm:ml-4">
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2024.12.05">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2024.12.05</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">알쏭달쏭 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-amber-600">1차 복권방 오픈</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 12.12</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 1차 유니크 아이템</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.01.02">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.01.02</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">가로세로 출시</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.01.09">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.01.09</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">바이러스 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">청소부 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.06">
+                                    <span class="absolute w-3 h-3 bg-emerald-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.06</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-emerald-600">프리미엄 성형 추가</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.13">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.13</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">퍼니챗 출시</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.20">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.20</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">입어입어 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">옷훔친냥이 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.03.22">
+                                    <span class="absolute w-3 h-3 bg-emerald-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.03.22</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-emerald-600">길드 시스템 추가</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.03.27">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.03.27</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 04.30</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점(교환 가능) 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.04.01">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.04.01</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">만우절 이벤트</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐플운영/큐플폴리스 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.04.28">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.04.28</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">초능력 윷놀이 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐피몬 풍선 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.05.22">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.05.22</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">누적접속자 100K 달성 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 06.30</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.05.29">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.05.29</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">아쿠아 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">깜찍상어슈트 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.06.19">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.06.19</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">큐핑 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐숭이 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.08.01">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.08.01</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">국가보훈부 콜라보 광복퀴즈 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 08.31</span>
+                                                <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+                                                    보훈캐릭보보 캐릭터, 단지동맹 정답판, 홍범도장군모, 김구선생안경, 안중군의사옷, 광복자주점퍼, 광복자주후드, 특별상점 뽑기 이용권 지급
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.08.28">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.08.28</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">한자퀴즈 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐플도령/큐플아씨 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.10.03">
+                                    <span class="absolute w-3 h-3 bg-amber-400 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.10.03</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-amber-600">2차 복권방 오픈</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.09</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 무지개 날개</p>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">추석 기념 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.31</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.11.22">
+                                    <span class="absolute w-4 h-4 bg-rose-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
+                                    <span class="font-black text-rose-600 w-24 flex-shrink-0">2025.11.22</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <span class="font-black text-rose-600 text-base">서버 오픈 1주년</span>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">브레인 써바써바(개인전) 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">브레인소년/브레인소녀 캐릭터 지급</p>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">1주년 기념 브레인 써바써바 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 12.31</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점(Q뽑기/요술 1~5기) 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.02.13">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.02.13</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">설날 기념 OX 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 02.22</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-amber-600">3차 복권방 오픈</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 02.22</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 1차·2차 유니크 아이템</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.04.17">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.04.17</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">싱글탱글, 싱글탱글+ 출시</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">버티고 정답판 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.05.07">
+                                    <span class="absolute w-4 h-4 bg-red-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
+                                    <span class="font-black text-red-600 w-24 flex-shrink-0">2026.05.07</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <span class="font-black text-red-600 text-base">월드 통합</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.06.09">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.06.09</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">2026 FIFA 북중미 월드컵 승부예측 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-500 ml-1 align-middle">~ 06.12</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권, /월드컵응원 매직 이펙트 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.09.24">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.09.24</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">추석 기념 출석체크 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 09.27</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.10.22">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.10.22</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">애교만땅 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">광장 ‘분수공원’ 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">분수공원 빙고 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.31</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐피몬 가면 확률 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.10.26">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.10.26</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">타이핑X 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">워드345 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">브레인 써바써바 팀전 출시</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.01">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.01</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">분수공원 가위바위보 이벤트</span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 11.10</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">동물 가면 확률 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.09">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.09</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">도둑잡기 출시</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.10">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.10</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">라이어 출시</span>
+                                            </div>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="text-gray-700">마피아 출시</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.11">
+                                    <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.11</span>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <div class="flex-1 sm:pt-0.5">
+                                                <span class="font-bold text-indigo-600">빼빼로데이 이벤트</span>
+                                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">빼빼로 가면, 빼빼로 엠블럼 지급</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.22">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <time datetime="2026-11-22" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.22</time>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">
+                                            <span class="text-gray-700">아이템 거래 횟수 제한 해제</span>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <span class="text-gray-700">개인샵 시스템 개편</span>
+                                        </div>
+                                        <div data-history-event="true">
+                                            <span class="text-gray-700">요술 아이템 개편</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.30">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <time datetime="2026-11-30" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.30</time>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">분장실 시스템 개편</div>
+                                        <div data-history-event="true">컬러링 프리즘 출시</div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.12.02">
+                                    <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
+                                    <time datetime="2026-12-02" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.12.02</time>
+                                    <div class="flex-1 space-y-3">
+                                        <div data-history-event="true">낚시 시스템 자동화 개편</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </details>
+                </section>
+
                 <div>
                     <h3 class="font-bold text-xl mb-4 text-gray-800 flex items-center gap-2">
                         <i data-lucide="mic" class="w-5 h-5 text-indigo-500"></i> 개발자 언급 내용
                     </h3>
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 text-sm text-gray-700 space-y-4 shadow-sm">
+                    <div class="bg-gray-50 p-4 sm:p-6 rounded-2xl border border-gray-200 text-sm text-gray-700 space-y-4 shadow-sm">
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">서버 규모 파악이 어려워 <strong>바이템 시스템 도입은 현재 불가능</strong>하다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2024.11.22, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">서버 규모 파악이 어려워 <strong>바이템 시스템 도입은 현재 불가능</strong>하다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2024.11.22, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">서바이벌류 게임 내 매크로 의심 유저는 <strong>로그만으로는 파악이 불가능</strong>하다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2024.11.24, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">서바이벌류 게임 내 매크로 의심 유저는 <strong>로그만으로는 파악이 불가능</strong>하다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2024.11.24, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed"><strong>현금거래 관련 로그는 제공하지 않는다</strong>.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2025.01.11, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed"><strong>현금거래 관련 로그는 제공하지 않는다</strong>.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2025.01.11, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">서바이벌 방에 지인이 입장하지 못했다는 이유로 타인을 배척하는 행위는 자제해 달라.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2025.01.18, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">서바이벌 방에 지인이 입장하지 못했다는 이유로 타인을 배척하는 행위는 자제해 달라.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2025.01.18, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">‘가위바위보’를 통한 사이버머니 도박성 플레이는 권장하지 않으며, 이로 인해 발생하는 피해에 대해서는 책임지지 않는다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2025.02.19, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">‘가위바위보’를 통한 사이버머니 도박성 플레이는 권장하지 않으며, 이로 인해 발생하는 피해에 대해서는 책임지지 않는다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2025.02.19, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">직원을 쓸 여유가 안 되는 환경으로 인해 개발, 모니터링, 로그 확인, 문의 대응 등 전체 업무를 <strong>1인이 담당하고 있어 확인되는 순서대로 작업이 진행</strong>된다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2025.04.20, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">직원을 쓸 여유가 안 되는 환경으로 인해 개발, 모니터링, 로그 확인, 문의 대응 등 전체 업무를 <strong>1인이 담당하고 있어 확인되는 순서대로 작업이 진행</strong>된다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2025.04.20, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">앱플레이어가 정상 실행되는 경우 플레이 자체를 제한하진 않으나 사용을 권장하지 않으며, 메이플월드 운영정책에 의한 영구 정지 시 책임지지 않는다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2025.07.03, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">앱플레이어가 정상 실행되는 경우 플레이 자체를 제한하진 않으나 사용을 권장하지 않으며, 메이플월드 운영정책에 의한 영구 정지 시 책임지지 않는다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2025.07.03, 공식 디스코드</span>
                             </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">AI 아이템 추가 출시와 관련해, 추후 전문 도트 디자이너에게 외주를 맡기는 방안을 고려하고 있으며 상황에 따라 더 많은 AI 아이템이 추가될 수 있다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2026.01.27, 공식 디스코드</span>
-                                                            </div>
+                                <p class="break-keep leading-relaxed">AI 아이템 추가 출시와 관련해, 추후 전문 도트 디자이너에게 외주를 맡기는 방안을 고려하고 있으며 상황에 따라 더 많은 AI 아이템이 추가될 수 있다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2026.01.27, 공식 디스코드</span>
+                            </div>
                         </div>
                         <div class="flex gap-3">
                             <span class="text-lg">💬</span>
                             <div>
-                                <p class="leading-relaxed">Q포인트 뽑기 로직은 월드 오픈 이후 수정된 적이 없으며, 플랫폼 시스템상 인위적인 확률 조작은 불가능하다.</p>
-                                <span class="text-gray-400 text-xs mt-1 block">2026.02.24, 공식 디스코드</span>
+                                <p class="break-keep leading-relaxed">Q포인트 뽑기 로직은 월드 오픈 이후 수정된 적이 없으며, 플랫폼 시스템상 인위적인 확률 조작은 불가능하다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block">2026.02.24, 공식 디스코드</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <span aria-hidden="true" class="text-lg">💬</span>
+                            <div>
+                                <p class="break-keep leading-relaxed">메이플스토리 월드 업데이트에 맞춰 아카이브의 <strong>임시 구현 코드</strong>를 순차적으로 정비할 예정이다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block"><time datetime="2026-10-10">2026.10.10</time>, 공식 디스코드</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <span aria-hidden="true" class="text-lg">💬</span>
+                            <div>
+                                <p class="break-keep leading-relaxed">새로 만든 <strong>큐플레이 리메이크</strong>는 로딩이 8.5초(아카이브 30.4초 이상)이며, 오픈소스로 공개해 버그 제보를 받고 기존 데이터 호환을 추진한다.</p>
+                                <span class="text-gray-500 text-xs mt-1 block"><time datetime="2026-11-22">2026.11.22</time>, 공식 디스코드</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div>
-
-<div>
-    <h3 class="font-bold text-xl mb-6 text-gray-800 flex items-center gap-2">
-        <i data-lucide="history" class="w-5 h-5 text-blue-500"></i> 서버 주요 히스토리
-    </h3>
-
-    <div class="relative border-l-2 border-gray-200 ml-4 py-2 space-y-6 text-sm text-gray-700">
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2024.11.22">
-            <span class="absolute w-4 h-4 bg-blue-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
-            <span class="font-black text-blue-600 w-24 flex-shrink-0">2024.11.22</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <span class="font-black text-blue-600 text-base">서버 오픈</span>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">오픈 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 11.29</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">아카이브 풍선, 동갑내기 엠블럼, 퀴즈퀴즈 엠블럼 지급</p>
-                    </div>
-                </div>
             </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2024.12.05">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2024.12.05</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">알쏭달쏭 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-amber-600">1차 복권방 오픈</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 12.12</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 1차 유니크 아이템</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.01.02">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.01.02</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">가로세로 출시</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.01.09">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.01.09</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">바이러스 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">청소부 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.06">
-            <span class="absolute w-3 h-3 bg-emerald-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.06</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-emerald-600">프리미엄 성형 추가</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.13">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.13</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">퍼니챗 출시</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.02.20">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.02.20</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">입어입어 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">옷훔친냥이 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.03.22">
-            <span class="absolute w-3 h-3 bg-emerald-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.03.22</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-emerald-600">길드 시스템 추가</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.03.27">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.03.27</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 04.30</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점(교환 가능) 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.04.01">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.04.01</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">만우절 이벤트</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐플운영/큐플폴리스 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.04.28">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.04.28</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">초능력 윷놀이 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐피몬 풍선 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.05.22">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.05.22</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">누적접속자 100K 달성 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 06.30</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.05.29">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.05.29</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">아쿠아 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">깜찍상어슈트 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.06.19">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.06.19</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">큐핑 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐숭이 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.08.01">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.08.01</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">국가보훈부 콜라보 광복퀴즈 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 08.31</span>
-                        <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">
-                            보훈캐릭보보 캐릭터, 단지동맹 정답판, 홍범도장군모, 김구선생안경, 안중군의사옷, 광복자주점퍼, 광복자주후드, 특별상점 뽑기 이용권 지급
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.08.28">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.08.28</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">한자퀴즈 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐플도령/큐플아씨 캐릭터 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.10.03">
-            <span class="absolute w-3 h-3 bg-amber-400 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2025.10.03</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-amber-600">2차 복권방 오픈</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.09</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 무지개 날개</p>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">추석 기념 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.31</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2025.11.22">
-            <span class="absolute w-4 h-4 bg-rose-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
-            <span class="font-black text-rose-600 w-24 flex-shrink-0">2025.11.22</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <span class="font-black text-rose-600 text-base">서버 오픈 1주년</span>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">브레인 써바써바(개인전) 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">브레인소년/브레인소녀 캐릭터 지급</p>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">1주년 기념 브레인 써바써바 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 12.31</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점(Q뽑기/요술 1~5기) 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.02.13">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.02.13</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">설날 기념 OX 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 02.22</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-amber-600">3차 복권방 오픈</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 02.22</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">사이버머니, 1차·2차 유니크 아이템</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.04.17">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.04.17</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">싱글탱글, 싱글탱글+ 출시</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">버티고 정답판 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.05.07">
-            <span class="absolute w-4 h-4 bg-red-500 border-4 border-white rounded-full -left-[9px] top-0.5 sm:top-1 shadow-sm"></span>
-            <span class="font-black text-red-600 w-24 flex-shrink-0">2026.05.07</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <span class="font-black text-red-600 text-base">월드 통합</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.06.09">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.06.09</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">2026 FIFA 북중미 월드컵 승부예측 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-500 ml-1 align-middle">~ 06.12</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권, /월드컵응원 매직 이펙트 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.09.24">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.09.24</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">추석 기념 출석체크 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 09.27</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">특별상점 뽑기 이용권 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.10.22">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.10.22</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">애교만땅 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">광장 ‘분수공원’ 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">분수공원 빙고 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 10.31</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">큐피몬 가면 확률 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.10.26">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.10.26</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">타이핑X 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">워드345 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">브레인 써바써바 팀전 출시</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.01">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.01</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">분수공원 가위바위보 이벤트</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-500 ml-1 align-middle">~ 11.10</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">동물 가면 확률 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.09">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.09</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">도둑잡기 출시</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.10">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.10</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">라이어 출시</span>
-                    </div>
-                </div>
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="text-gray-700">마피아 출시</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.11">
-            <span class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[7px] top-1.5"></span>
-            <span class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.11</span>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <div class="flex-1 sm:pt-0.5">
-                        <span class="font-bold text-indigo-600">빼빼로데이 이벤트</span>
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">빼빼로 가면, 빼빼로 엠블럼 지급</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.22">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <time datetime="2026-11-22" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.22</time>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">
-                    <a href="#item-trading" class="text-blue-700 underline-offset-2 hover:underline">아이템 거래 횟수 제한 해제</a>
-                </div>
-                <div data-history-event="true">
-                    <a href="#personal-shop" class="text-blue-700 underline-offset-2 hover:underline">개인샵 시스템 개편</a>
-                </div>
-                <div data-history-event="true">
-                    <a href="#magic-box" class="text-blue-700 underline-offset-2 hover:underline">요술 아이템 개편</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="pl-6 relative flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3" data-history-date="2026.11.30">
-            <span class="absolute w-3 h-3 bg-gray-300 rounded-full -left-[7px] top-1.5"></span>
-            <time datetime="2026-11-30" class="font-bold text-gray-500 w-24 flex-shrink-0 sm:pt-0.5">2026.11.30</time>
-            <div class="flex-1 space-y-3">
-                <div data-history-event="true">분장실 시스템 개편</div>
-                <div data-history-event="true">컬러링 프리즘 출시</div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-</div>
-</div>
-</section>
+        </section>
 
         <section id="appendix" class="mb-12 border-t-2 border-gray-200 pt-8 mt-12" aria-labelledby="appendix-title">
             <h2 id="appendix-title" class="text-2xl font-black text-gray-900 mb-6 text-center">부록</h2>
@@ -2802,7 +2856,7 @@
 
     </main>
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons?.();
 
         // 모바일 목차 열고 닫기 기능
         const sidebar = document.getElementById('sidebar');
@@ -2833,37 +2887,33 @@
             });
         }
 
-        function openMenu() {
-            sidebar.classList.remove('-translate-x-full');
-            overlay.classList.remove('hidden');
+        function setMenuOpen(isOpen) {
+            sidebar.classList.toggle('invisible', !isOpen);
+            sidebar.classList.toggle('-translate-x-full', !isOpen);
+            overlay.classList.toggle('hidden', !isOpen);
+            openBtn.setAttribute('aria-expanded', String(isOpen));
         }
 
-        function closeMenu() {
-            sidebar.classList.add('-translate-x-full');
-            overlay.classList.add('hidden');
+        function dismissMenu() {
+            setMenuOpen(false);
+            openBtn.focus();
         }
 
-        // 버튼이나 어두운 배경을 누르면 목차가 열리거나 닫힘
-        openBtn.addEventListener('click', openMenu);
-        closeBtn.addEventListener('click', closeMenu);
-        overlay.addEventListener('click', closeMenu);
+        openBtn.addEventListener('click', () => {
+            setMenuOpen(true);
+            closeBtn.focus();
+        });
+        closeBtn.addEventListener('click', dismissMenu);
+        overlay.addEventListener('click', dismissMenu);
 
-        // 부드러운 스크롤 & 모바일에서 목차 누르면 자동 닫힘 기능
         sidebarLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth' });
-                    
-                    // 모바일 화면(창 너비 768px 미만)일 때만 항목 누른 후 목차 닫기
-                    if (window.innerWidth < 768) {
-                        closeMenu();
-                    }
-                }
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && openBtn.getAttribute('aria-expanded') === 'true') {
+                dismissMenu();
+            }
         });
     </script>
 </body>
