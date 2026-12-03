@@ -262,6 +262,10 @@
                         <li class="pl-2">
                             <strong class="text-gray-900">QPlay Archive 월드 접속</strong>
                             <p class="text-sm mt-1">QPlay Archive <strong>메인 월드에서만</strong> 캐릭터가 생성된다. (검색 시 ‘갈곳잃은개’, ‘Qplay’)</p>
+                            <a id="install-world-link" href="https://maplestoryworlds.nexon.com/ko/play/2f1e5b3cc6894b00bd4c2624586f0d20" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-center text-sm font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto sm:px-4">
+                                <span class="break-keep">QPlay Archive 월드 바로가기</span>
+                                <i data-lucide="external-link" class="h-4 w-4 shrink-0" aria-hidden="true"></i>
+                            </a>
                         </li>
                         <li class="pl-2">
                             <strong class="text-gray-900">캐릭터 생성</strong>
@@ -271,6 +275,13 @@
                                 <li>큐피몬 선택이 가능하다.</li>
                                 <li>[확인] 클릭 시 별도의 안내창 없이 즉시 생성된다.</li>
                             </ul>
+                            <figure id="main-sub-id-screenshot" class="mt-3 overflow-hidden rounded-lg border border-gray-200 bg-white">
+                                <div class="flex min-h-24 items-center justify-center gap-2 bg-gray-50 px-3 py-4 text-sm text-gray-600">
+                                    <i data-lucide="image" class="h-5 w-5 shrink-0 text-gray-400" aria-hidden="true"></i>
+                                    <span>스크린샷 추가 예정</span>
+                                </div>
+                                <figcaption class="border-t border-gray-200 px-3 py-2 text-sm font-medium text-gray-700">메인 아이디와 서브 아이디 비교</figcaption>
+                            </figure>
                         </li>
                     </ol>
                 </div>
@@ -418,8 +429,7 @@
   <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3 shadow-sm">
     <i data-lucide="info" class="text-blue-500 w-5 h-5 flex-shrink-0 mt-0.5"></i>
     <p class="text-sm text-gray-700 leading-relaxed">
-      모든 채널에서 
-      <strong>일대일대화방</strong> 및 <strong>교환방</strong> 개설이 가능하다.
+      일반 채널에서 <strong>일대일대화방</strong> 및 <strong>교환방</strong>을 개설할 수 있다.
     </p>
   </div>
 
@@ -739,6 +749,10 @@
                             <dd class="min-w-0 break-keep">자동 레디 켜기/끄기</dd>
                         </div>
                         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
+                            <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/낚시</code></dt>
+                            <dd class="min-w-0 break-keep">게임 방 또는 분수공원에서 자동 낚시 시작</dd>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-2">
                             <dt><code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/들어가</code></dt>
                             <dd class="min-w-0 break-keep">매직이펙트 끄기</dd>
                         </div>
@@ -841,8 +855,8 @@
                                 <dt class="mb-1.5 font-bold text-gray-800">거래 불가</dt>
                                 <dd class="break-keep text-sm leading-relaxed text-gray-700">
                                     <ul class="ml-4 list-disc space-y-1">
-                                        <li>거래 횟수를 모두 썼거나 처음부터 거래 불가로 받은 아이템은 <strong>거래 불가 상태가 유지</strong>된다.</li>
-                                        <li><strong>교환옷감</strong>을 사용하면 영구적으로 거래할 수 있다.</li>
+                                        <li><strong>2026년 11월 22일 업데이트 이전</strong>에 거래 횟수를 모두 썼거나 처음부터 거래 불가로 받았던 아이템은 <strong>거래 불가 상태가 유지</strong>된다.</li>
+                                        <li>해당 아이템에 <strong>교환옷감</strong>을 사용하면 영구적으로 거래할 수 있다.</li>
                                     </ul>
                                 </dd>
                             </div>
@@ -850,7 +864,7 @@
                         <div class="border-t border-gray-100 pt-3">
                             <h4 class="mb-1.5 font-bold text-gray-900">교환옷감</h4>
                             <ul class="ml-4 list-disc space-y-1 break-keep text-sm leading-relaxed text-gray-700">
-                                <li>거래 불가 상태인 아이템에 사용한다. <strong>이벤트·출석체크 보상 아이템</strong>에도 사용할 수 있다.</li>
+                                <li>업데이트 전에 이미 거래 불가였던 아이템에 사용한다. 당시 거래 불가로 받은 <strong>이벤트·출석체크 보상 아이템</strong>도 포함된다.</li>
                                 <li>본인 캐시로 직접 구매해야 하며, 교환옷감 자체는 <strong>거래·선물·교환할 수 없다.</strong></li>
                             </ul>
                         </div>
@@ -908,24 +922,22 @@
                         <li>분장실 및 창고에서 [설정] 버튼을 통해 <strong>거래(교환) 불가 아이템을 시각적으로 구분</strong>할 수 있다.</li>
                         <li>휴지통에 넣은 아이템은 직접 [삭제] 버튼을 누르기 전까지 삭제되지 않는다.</li>
                     </ul>
-                    <div id="item-dye" class="mt-4 scroll-mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+                    <div id="coloring-prism" class="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
                         <h4 class="mb-1.5 flex items-center gap-2 font-bold text-indigo-800">
-                            <i data-lucide="palette" class="h-4 w-4 shrink-0"></i> 아이템염색약
+                            <i data-lucide="palette" class="h-4 w-4 shrink-0" aria-hidden="true"></i> 컬러링프리즘
                         </h4>
-                        <p class="break-keep text-sm leading-relaxed text-gray-700">지정된 아이템에만 사용할 수 있는 캐시 아이템이다. 아이템별로 <strong>미리 정해진 색상 목록</strong>에서 색을 골라 적용한다.</p>
-                        <table class="mt-3 w-full text-left text-sm leading-relaxed text-gray-700">
-                            <caption class="pb-1 text-left font-bold text-gray-800">염색약 사용 가능 아이템</caption>
-                            <tbody class="divide-y divide-indigo-100">
-                                <tr>
-                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">남자</th>
-                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 탈색웨이브, 회색후드티</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">여자</th>
-                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 오대오웨이브, 빨강후드티</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p class="break-keep text-sm leading-relaxed text-gray-700">염색에는 <strong>1회당 50,000 사이버머니</strong>가 소모된다.</p>
+                        <ul class="ml-4 mt-2 list-disc space-y-1 break-keep text-sm leading-relaxed text-gray-700">
+                            <li>색조 변경은 <strong>전체 파츠</strong>에 한 번에 적용된다. 개별 파츠는 선택할 수 없다.</li>
+                            <li>검정·흰색·회색 같은 <strong>무채색</strong>은 원래 색을 유지한다.</li>
+                        </ul>
+                        <figure id="coloring-prism-screenshot" class="mt-3 overflow-hidden rounded-lg border border-gray-200 bg-white">
+                            <div class="flex min-h-20 items-center justify-center gap-2 bg-gray-50 px-3 py-4 text-sm text-gray-600">
+                                <i data-lucide="image" class="h-5 w-5 shrink-0 text-gray-400" aria-hidden="true"></i>
+                                <span>스크린샷 추가 예정</span>
+                            </div>
+                            <figcaption class="border-t border-gray-200 px-3 py-2 text-sm font-medium text-gray-700">분장실에서 컬러링프리즘을 여는 위치</figcaption>
+                        </figure>
                     </div>
                 </div>
 
@@ -949,6 +961,67 @@
                     </ul>
                 </div>
 
+                <section id="qplay-bot" aria-labelledby="qplay-bot-title" class="h-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                    <h3 id="qplay-bot-title" class="mb-3 flex items-center gap-2 border-b pb-2 text-lg font-bold text-indigo-700">
+                        <i data-lucide="bot" class="h-5 w-5 shrink-0" aria-hidden="true"></i> 큐플봇
+                    </h3>
+                    <p class="break-keep text-sm leading-relaxed text-gray-700">게임에서 제공하는 서바이벌 자동 플레이 기능으로, <strong>매크로 문제까지 자동으로 푼다.</strong></p>
+                    <dl class="mt-3 divide-y divide-gray-100 break-keep text-sm leading-relaxed text-gray-700">
+                        <div class="pb-3">
+                            <dt class="font-bold text-gray-900">이용 채널</dt>
+                            <dd class="mt-1"><strong>큐플봇1·큐플봇2</strong>에서만 이용할 수 있다. 이 채널에는 서바OX, 서바XO, 서바올라, 서바꼬로록, 서바꽁꽁 방만 열린다.</dd>
+                        </div>
+                        <div class="py-3">
+                            <dt class="font-bold text-gray-900">이용 횟수</dt>
+                            <dd class="mt-1">판이 시작될 때마다 <strong>큐플봇 1회</strong>가 차감된다. 오늘 남은 횟수가 0이면 큐플봇 채널의 방에 입장할 수 없다.</dd>
+                            <dd class="mt-2">
+                                <figure id="qplay-bot-count-screenshot" class="max-w-xs overflow-hidden rounded-lg border border-gray-200 bg-white">
+                                    <div class="flex min-h-14 items-center justify-center gap-2 bg-gray-50 px-3 py-2 text-sm text-gray-600">
+                                        <i data-lucide="image" class="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true"></i>
+                                        <span>부분 캡처 추가 예정</span>
+                                    </div>
+                                    <figcaption class="border-t border-gray-200 px-3 py-2 text-xs font-medium text-gray-700">남은 큐플봇 횟수 확인</figcaption>
+                                </figure>
+                            </dd>
+                        </div>
+                        <div class="pt-3">
+                            <dt class="font-bold text-gray-900">자동입장</dt>
+                            <dd class="mt-1">대기실의 <strong>큐플봇 아이콘</strong>에서 설정한다. 켜 두면 판이 끝난 뒤 플레이하던 방에 자동으로 다시 입장한다.</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section id="auto-fishing" aria-labelledby="auto-fishing-title" class="h-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                    <h3 id="auto-fishing-title" class="mb-3 flex items-center gap-2 border-b pb-2 text-lg font-bold text-indigo-700">
+                        <i data-lucide="fish" class="h-5 w-5 shrink-0" aria-hidden="true"></i> 자동 낚시
+                    </h3>
+                    <p class="break-keep text-sm leading-relaxed text-gray-700">미끼를 모두 사용할 때까지 <strong>3분마다 물고기 한 마리</strong>가 자동으로 낚인다.</p>
+                    <dl class="mt-3 divide-y divide-gray-100 break-keep text-sm leading-relaxed text-gray-700">
+                        <div class="pb-3">
+                            <dt class="font-bold text-gray-900">낚시 시작</dt>
+                            <dd class="mt-1">이야기방 등 게임 방이나 분수공원에서 <code class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">/낚시</code>를 입력한다. 대기실에서는 명령어를 사용할 수 없으며, 큐플봇 이용 중에는 낚시할 수 없다.</dd>
+                            <dd class="mt-1">게임 방에서 낚시 중이면 캐릭터 머리 위에 낚시 아이콘이 표시된다.</dd>
+                        </div>
+                        <div class="py-3">
+                            <dt class="font-bold text-gray-900">미끼</dt>
+                            <dd class="mt-1">낚싯대를 가진 계정에 매일 <strong>미끼 30회</strong>가 지급되며, 자정에 30회로 초기화된다. 대기실 상단의 미끼 아이콘에서 남은 횟수를 확인할 수 있다.</dd>
+                            <dd class="mt-2">
+                                <figure id="fishing-bait-count-screenshot" class="max-w-xs overflow-hidden rounded-lg border border-gray-200 bg-white">
+                                    <div class="flex min-h-14 items-center justify-center gap-2 bg-gray-50 px-3 py-2 text-sm text-gray-600">
+                                        <i data-lucide="image" class="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true"></i>
+                                        <span>부분 캡처 추가 예정</span>
+                                    </div>
+                                    <figcaption class="border-t border-gray-200 px-3 py-2 text-xs font-medium text-gray-700">남은 미끼 횟수 확인</figcaption>
+                                </figure>
+                            </dd>
+                        </div>
+                        <div class="pt-3">
+                            <dt class="font-bold text-gray-900">큐플봇 충전</dt>
+                            <dd class="mt-1">물고기를 낚을 때마다 <strong>15% 확률</strong>로 큐플봇 <strong>1~3회</strong>가 충전된다.</dd>
+                        </div>
+                    </dl>
+                </section>
+
                 <!-- 아이템 정보 -->
                 <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full">
                     <h3 class="font-bold text-indigo-700 text-lg mb-3 border-b pb-2 flex items-center gap-2">
@@ -963,6 +1036,25 @@
                         <li><strong>정보꾸미기</strong>: 사용 시 즉시 소모되며 효과는 영구 유지된다. <span class="text-gray-500">(초기 상태 복구 시 ‘기본패턴’ 구매 필요)</span></li>
                         <li><strong>개인샵(이용권)</strong>: 성별이 다를 경우 사용 불가능하다.</li>
                     </ul>
+                    <div id="item-dye" class="mt-4 scroll-mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+                        <h4 class="mb-1.5 flex items-center gap-2 font-bold text-indigo-800">
+                            <i data-lucide="palette" class="h-4 w-4 shrink-0"></i> 아이템염색약
+                        </h4>
+                        <p class="break-keep text-sm leading-relaxed text-gray-700">지정된 아이템에만 사용할 수 있는 캐시 아이템이다. 아이템별로 <strong>미리 정해진 색상 목록</strong>에서 색을 골라 적용한다.</p>
+                        <table class="mt-3 w-full text-left text-sm leading-relaxed text-gray-700">
+                            <caption class="pb-1 text-left font-bold text-gray-800">염색약 사용 가능 아이템</caption>
+                            <tbody class="divide-y divide-indigo-100">
+                                <tr>
+                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">남자</th>
+                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 탈색웨이브, 회색후드티</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="whitespace-nowrap py-2 pr-3 align-top font-bold text-indigo-800">여자</th>
+                                    <td class="break-keep py-2">눕시패딩, 부끄부끄, 오대오웨이브, 빨강후드티</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-4">
                         <p class="font-bold mb-1 text-gray-800 text-sm">성별 무관 아이템 (남녀 공용)</p>
                         <p class="text-xs text-gray-600 leading-relaxed mb-2">
